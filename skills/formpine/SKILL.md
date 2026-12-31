@@ -23,7 +23,7 @@ For a new project, use propose_form as a starting point and refine the questions
 
 ## Add a waitlist to the current page
 
-When a user wants a working signup on a site, read [the integration workflow](references/embed.md). Inspect the requested route and existing form first. Draft locally, ask before sending content, then create once with embed enabled if requested. Keep the same ID across edits. Review the exact revision and obtain publication approval before calling publish_form. Call get_embed_code on a live form, then use the agent's editor to insert the returned markup at the requested location. Test the page on desktop and mobile. Stop at a local diff unless deployment is separately authorized.
+When a user wants a working signup on a site, read [the integration workflow](references/embed.md). Inspect the requested route and existing form first. Draft locally, ask before sending content, then create once with embed enabled if requested. Keep the same ID across edits. Review the exact revision and obtain publication approval before calling publish_form. Call get_embed_code on a live form, then use the agent's editor to insert the returned markup at the requested location. Prefer the auto-height sdk for inline embeds, popup for a trigger button, and fixed html or jsx if scripts are blocked. Test the page on desktop and mobile. Stop at a local diff unless deployment is separately authorized.
 
 ## Connect and run
 
