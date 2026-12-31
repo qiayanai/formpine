@@ -2,7 +2,7 @@
 name: formpine
 description: 在线表单、报名表与调查问卷。Build an online form, survey, waitlist, contact form or event registration with FormPine. Use when asked to collect signups, share a form link or QR code, embed a form in HTML, React or Next.js, connect a webhook, or analyze responses and conversion. 表单制作、活动报名、问卷调查、候补名单、联系我们、二维码和网站嵌入。
 license: MIT-0
-metadata: {"version":"1.6.1","openclaw":{"requires":{"bins":["node"]},"os":["darwin","linux"],"homepage":"https://formpine.com/skills/"}}
+metadata: {"version":"1.6.2","openclaw":{"requires":{"bins":["node"]},"os":["darwin","linux"],"homepage":"https://formpine.com/skills/"}}
 ---
 
 # FormPine · AI Form Builder for Surveys & Waitlists
@@ -12,6 +12,8 @@ Preview privately for 24 hours. After approval, deliver the public link, QR down
 > Turn the Join button into a waitlist. Ask for email and platform. Show me a private preview. After approval, publish it and check the embed on mobile.
 
 [Try a live workshop page](https://walk-95ca9361.formpine.com/) with an embedded registration form and AI chat. Demo submissions and conversations are saved. Never enter personal information.
+
+For feedback and optional survey buttons, use an in-page popup by default. Preserve the host page and open fallback links in a new tab. See [embedding](references/embed.md).
 
 ## 在线表单、报名表与调查问卷
 
