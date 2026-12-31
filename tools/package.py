@@ -26,13 +26,19 @@ files = [
     "references/analytics.md",
     "references/authentication.md",
     "references/commands.md",
+    "references/delivery.md",
     "references/embed.md",
     "references/field-types.md",
     "references/form-design.md",
+    "references/live-operations.md",
+    "references/project-delivery.md",
     "references/publishing.md",
     "references/troubleshooting.md",
     "scripts/client.mjs",
     "scripts/formpine.mjs",
+    "scripts/insights.mjs",
+    "scripts/project-context.mjs",
+    "scripts/qr.mjs",
     "scripts/schema.mjs"
 ]
 for path in [folder, *folder.rglob("*")]:

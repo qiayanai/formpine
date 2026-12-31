@@ -1,4 +1,4 @@
 interface:
   display_name: "FormPine"
-  short_description: "Create online forms and analyze survey results with FormPine"
-  default_prompt: "Use $formpine to draft a workshop registration form and let me review it before publishing."
+  short_description: "Publish forms, share QR codes and embed signups in your site"
+  default_prompt: "Use $formpine to draft a workshop registration form and show a 24-hour preview QR after my approval."

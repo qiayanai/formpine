@@ -32,3 +32,9 @@ test('Reject unsafe draft edits before login',()=>{
  rejected('update_form',{id,revision:2,language:'de'},/Use title/)
  rejected('update_form',{id,revision:2},/Use title/)
 })
+test('Preview revision and authorization inputs fail closed before login',()=>{
+ rejected('create_preview',{id:'2d2008ce-2a4d-4dc8-b834-0852a1244755',revision:0},/Current revision/)
+ const cmd=spawnSync(process.execPath,['skills/formpine/scripts/formpine.mjs','login','--scopes','forms:delete'],{encoding:'utf8'})
+ assert.equal(cmd.status,1)
+ assert.match(cmd.stderr,/Unknown or duplicate scopes/)
+})

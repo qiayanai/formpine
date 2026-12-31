@@ -13,7 +13,7 @@ export const safeMessage = (e) =>
     : "Could not finish the operation. Check the connection and try again.";
 
 // Secrets are passed through stdin only. Never put a token in argv or diagnostics.
-export function systemStore(resource) {
+export function systemStore(resource, app = "Pine") {
   const service =
     "com.qiayan.agent." + createHash("sha256").update(resource).digest("hex");
   const account = "oauth";
@@ -66,11 +66,13 @@ export function systemStore(resource) {
               service +
               " -a " +
               account +
-              " -l FormPine-OAuth -w " +
+              " -l " +
+              app.replaceAll(" ", "") +
+              "-OAuth -w " +
               item +
               "\n",
           )
-        : run(["store", "--label=FormPine OAuth", ...attrs], item);
+        : run(["store", "--label=" + app + " OAuth", ...attrs], item);
       if (r.status !== 0 || lookup() !== item)
         fail(
           "Could not save the session in the system credential store. Review Connected apps.",
@@ -130,10 +132,23 @@ function callback(issuer, state, app) {
       res.writeHead(400);
       return res.end("Invalid authorization response.");
     }
+    const language=q.get('pine_lang')||req.headers['accept-language']?.split(',')[0]||'en'
+    const copy={
+      en:['Access declined','Authorization received','Request cancelled.','Return to your assistant. You can close this window.'],
+      zh:['已拒绝连接','授权成功','已取消请求。','请返回助手继续操作，可以关闭此窗口。'],
+      es:['Acceso rechazado','Acceso autorizado','Solicitud cancelada.','Vuelve al asistente. Puedes cerrar esta ventana.'],
+      pt:['Acesso negado','Acesso autorizado','Pedido cancelado.','Volte ao assistente. Pode fechar esta janela.'],
+      ja:['許可されませんでした','認証が完了しました','リクエストをキャンセルしました。','この画面を閉じてアシスタントに戻ってください。'],
+      de:['Zugriff abgelehnt','Zugriff gewährt','Anfrage abgebrochen.','Kehre zum Assistenten zurück. Du kannst dieses Fenster schließen.'],
+      fr:['Accès refusé','Accès autorisé','Demande annulée.','Revenez à votre assistant. Vous pouvez fermer cette fenêtre.']
+    }
+    const key=language.split('-')[0].toLowerCase()
+    const lang=Object.hasOwn(copy,key)?key:'en'
+    const labels=copy[lang]
     const code = q.get("code"),
       denied = q.has("error") || !code;
     res.end(
-      `<!doctype html><meta name=viewport content="width=device-width"><title>${app}</title><style>body{background:#f4f6fd;color:#192343;font:16px/1.7 system-ui;margin:14vh auto;padding:22px;max-width:440px}main{padding:32px;background:white;border:1px solid #dde2f0;border-radius:18px}b{color:#153cf0}h1{font-size:23px}</style><main><b>${app} · Skill</b><h1>${denied ? "Access declined" : "Authorization received"}</h1>${denied ? "Request cancelled." : "Return to your assistant for the result."} You can close this window.</main>`,
+      `<!doctype html><html lang="${lang}"><meta name=viewport content="width=device-width"><title>${app}</title><style>body{background:#f4f6fd;color:#192343;font:16px/1.7 system-ui;margin:14vh auto;padding:22px;max-width:440px}main{padding:32px;background:white;border:1px solid #dde2f0;border-radius:18px}b{color:#153cf0}h1{font-size:23px}</style><main><b>${app} · Skill</b><h1>${labels[denied?0:1]}</h1>${labels[denied?2:3]}</main></html>`,
     );
     if (denied) reject(new UserError("Authorization declined."));
     else accept(code);
@@ -145,6 +160,9 @@ export function createClient({
   path,
   app,
   scopes,
+  profiles = {},
+  required = {},
+  list,
   store,
   open = browse,
 }) {
@@ -155,7 +173,7 @@ export function createClient({
     !issuer.startsWith("https://")
   )
     fail("客户端配置错误。");
-  store ??= systemStore(resource);
+  store ??= systemStore(resource, app);
   const request = (url, options) =>
     fetch(url, {
       ...options,
@@ -167,7 +185,7 @@ export function createClient({
       method: "POST",
       body: new URLSearchParams(body),
     });
-  async function save(r, client_id) {
+  async function save(r, client_id, persist = true) {
     if (!r.ok) fail("Authorization could not be completed. Connect again.");
     const data = await r.json();
     if (!data.access_token || !Number.isFinite(data.expires_in))
@@ -179,14 +197,14 @@ export function createClient({
       expires: Date.now() + data.expires_in * 1000,
     };
     try {
-      store.write(session);
+      if (persist) store.write(session);
     } catch (err) {
       await revoke(session).catch(() => {});
       throw err;
     }
     return session;
   }
-  async function login() {
+  async function login(requested, added = []) {
     const state = random(),
       verifier = random(),
       { server, result } = callback(issuer, state, app);
@@ -217,7 +235,9 @@ export function createClient({
         redirect_uri,
         resource,
         state,
-        scope: scopes.join(" "),
+        scope: requested.join(" "),
+        ...(/^(en|zh|fr|es|ja|de|pt-BR)$/.test(process.env.PINE_UI_LOCALE||"")?{ui_locales:process.env.PINE_UI_LOCALE}:{}),
+        ...(added.length ? { pine_added: added.join(" ") } : {}),
         response_type: "code",
         code_challenge: createHash("sha256")
           .update(verifier)
@@ -248,6 +268,7 @@ export function createClient({
           code_verifier: verifier,
         }),
         client_id,
+        false,
       );
     } finally {
       clearTimeout(timer);
@@ -277,7 +298,7 @@ export function createClient({
     });
     if (!r.ok) fail("服务端撤销未确认，请在已连接的应用中检查。");
   }
-  return async function call(action, data = {}) {
+  return async function call(action, data = {}, workflow) {
     if (!/^[a-z_]+$/.test(action)) fail("操作名无效。");
     let session = store.read();
     if (action === "logout") {
@@ -286,34 +307,110 @@ export function createClient({
       return { connected: false };
     }
     if (action === "status" && !session) return { connected: false };
-    if (action === "login" || !session) {
-      const old = session;
-      session = await login();
-      if (old) await revoke(old);
-    } else if (session.expires < Date.now() + 60000)
-      session = await refresh(session);
     const op = ["login", "status"].includes(action) ? "capabilities" : action;
-    const send = () =>
-      request(resource + "/" + op, {
+    const profile = action === "login" ? data.profile : workflow;
+    const requested = profile
+      ? Object.hasOwn(profiles, profile)
+        ? profiles[profile]
+        : null
+      : ((action === "login" ? data.scopes : null) ??
+        (action === "login"
+          ? profiles.full || scopes
+          : required[op] || (op==="capabilities" ? required[list] : null) || scopes));
+    if (
+      !Array.isArray(requested) ||
+      !requested.length ||
+      requested.some((s) => !scopes.includes(s)) ||
+      new Set(requested).size !== requested.length
+    )
+      fail("Unknown profile or invalid scopes.");
+    const needed = required[op] || [];
+    if (profile && needed.some((s) => !requested.includes(s)))
+      fail("Profile does not cover this action.");
+    async function send(auth, name, payload = {}) {
+      return request(resource + "/" + name, {
         method: "POST",
         headers: {
-          Authorization: "Bearer " + session.access,
+          Authorization: "Bearer " + auth.access,
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(data),
+        body: JSON.stringify(payload),
       });
-    let r = await send();
-    if (r.status === 401) {
-      session = await refresh(session);
-      r = await send();
+    }
+    async function inspect(auth, allowRefresh = false) {
+      let r = await send(auth, "capabilities");
+      // Refresh only during a read-only check. Never replay a business write.
+      if (allowRefresh && r.status === 401) {
+        session = await refresh(auth);
+        r = await send(session, "capabilities");
+      }
+      if (!r.ok)
+        fail(
+          "Cannot check account access (HTTP " +
+            r.status +
+            "). Review the account before retrying.",
+        );
+      const c = await r.json();
+      if (!Array.isArray(c.scope) || !Array.isArray(c.actions))
+        fail("Invalid capabilities.");
+      return c;
+    }
+    let access;
+    if (session && action !== "login") {
+      const expiring = session.expires < Date.now() + 60000;
+      if (expiring) session = await refresh(session);
+      access = await inspect(session, !expiring);
+    }
+    const missing = requested.filter((s) => !access?.scope.includes(s));
+    if (
+      !session ||
+      action === "login" ||
+      (op !== "capabilities" && missing.length)
+    ) {
+      const old = session;
+      const union = [
+        ...new Set([
+          ...(access?.scope || []).filter((s) => scopes.includes(s)),
+          ...requested,
+        ]),
+      ];
+      const next = await login(union, access ? missing : []);
+      let granted;
+      try {
+        granted = await inspect(next);
+        if (access && (!access.account || granted.account !== access.account))
+          fail(
+            "Account changed. Original connection retained. No operation sent.",
+          );
+        if (op !== "capabilities" && !granted.actions.includes(op))
+          fail("Required permission was not granted. No action taken.");
+        store.write(next);
+      } catch (e) {
+        await revoke(next).catch(() => {});
+        throw e;
+      }
+      session = next;
+      access = granted;
+      if (old) await revoke(old);
+    }
+    if (op === "capabilities")
+      return { connected: true, actions: access.actions, scope: access.scope };
+    if (!access.actions.includes(op))
+      fail("Action unavailable. Check product version and permissions.");
+    const r = await send(session, op, data);
+    if(r.status===429)fail("Rate limited. Wait before retrying. Check the result before repeating a write.")
+    if(r.status===402){
+      const body=await r.json().catch(()=>({}))
+      fail((body.error||"Account limit reached.")+" Check your plan at "+issuer+(app==="ChatPine"?"/pricing":"/pricing/"))
     }
     if (r.status === 403)
-      fail("Permission missing. Use login to review access.");
+      fail(
+        "Access denied. Check resource ownership, plan and operation restrictions.",
+      );
     if (!r.ok) {
       const out = await r.json().catch(() => ({}));
       fail(out.error || "Request failed HTTP " + r.status);
     }
-    const out = await r.json();
-    return op === "capabilities" ? { connected: true, ...out } : out;
+    return r.json();
   };
 }

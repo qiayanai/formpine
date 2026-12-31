@@ -1,5 +1,7 @@
 # FormPine · Turn “Join the beta” into a working signup
 
+**One handoff.** Get the visitor link, a scannable QR, PNG and SVG downloads, private dashboard and reports together. Try a draft for 24 hours with no saved answers. Choose responsive inline or popup integration and listen for a successful submission.
+
 Your landing page is ready. The button still goes nowhere. Ask your coding assistant to connect it.
 
 > Add a waitlist to this landing page. Collect an email and ask Mac or Windows. Show me the draft before publishing. After I approve, embed it here and check the mobile layout.
