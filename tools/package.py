@@ -26,6 +26,7 @@ files = [
     "references/analytics.md",
     "references/authentication.md",
     "references/commands.md",
+    "references/embed.md",
     "references/field-types.md",
     "references/form-design.md",
     "references/publishing.md",

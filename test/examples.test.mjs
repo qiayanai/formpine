@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {execFileSync} from 'node:child_process'
+import {execFileSync,spawnSync} from 'node:child_process'
 import {readFileSync} from 'node:fs'
 import {validate} from '../skills/formpine/scripts/schema.mjs'
 const cli=(...args)=>JSON.parse(execFileSync(process.execPath,['skills/formpine/scripts/formpine.mjs',...args],{encoding:'utf8'}))
@@ -15,6 +15,20 @@ test('Offline examples, schema and diagnostics',()=>{
   if(data.fields)assert.throws(()=>validate({...data,fields:[{type:'single',label:'X',options:['A','A'],required:true}]}))
   if(data.faq)assert.equal(cli('draft_support','--file',path).state,'Local draft')
  }
- assert(cli('doctor').checks.node22)
+ assert(cli('doctor').checks.node18)
  assert.throws(()=>validate({}))
+})
+
+function rejected(command,input,reason){
+ const result=spawnSync(process.execPath,['skills/formpine/scripts/formpine.mjs',command],{
+  input:JSON.stringify(input),encoding:'utf8',timeout:3000,env:{}
+ })
+ assert.equal(result.status,1)
+ assert.match(result.stderr+result.stdout,reason)
+}
+test('Reject unsafe draft edits before login',()=>{
+ const id='2d2008ce-2a4d-4dc8-b834-0852a1244755'
+ rejected('update_form',{id,revision:0,title:'Example'},/current form ID and revision/)
+ rejected('update_form',{id,revision:2,language:'de'},/Use title/)
+ rejected('update_form',{id,revision:2},/Use title/)
 })

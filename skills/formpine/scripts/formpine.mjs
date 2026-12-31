@@ -71,7 +71,7 @@ async function main() {
     const has = (path) =>
       spawnSync("/bin/sh", ["-c", 'command -v "$1"', "sh", path]).status === 0;
     const checks = {
-      node22: Number(process.versions.node.split(".")[0]) >= 22,
+      node18: Number(process.versions.node.split(".")[0]) >= 18,
       desktop: ["darwin", "linux"].includes(process.platform),
       browserLauncher: has(mac ? "open" : "xdg-open"),
       credentialTool: has(mac ? "/usr/bin/security" : "secret-tool"),
@@ -82,7 +82,28 @@ async function main() {
       note: "Only executable availability checked. Login requires a desktop browser and unlocked credential store.",
     });
   }
-  if (
+  if (action === "update_form") {
+    check(data && typeof data === "object", "Supply a patch");
+    const { id, revision, ...patch } = data;
+    check(
+      typeof id === "string" &&
+        config.id.test(id) &&
+        Number.isSafeInteger(revision) &&
+        revision > 0,
+      "Supply the current form ID and revision",
+    );
+    check(
+      !("language" in patch) &&
+        !("requestId" in patch) &&
+        Object.keys(patch).length,
+      "Use title, intro, embed or a complete fields array",
+    );
+    validate({
+      title: "Validation",
+      fields: [{ label: "Validation", type: "text", required: false }],
+      ...patch,
+    });
+  } else if (
     action === "validate" ||
     action === "create_form" ||
     action === "draft_support"
@@ -116,10 +137,11 @@ async function main() {
       );
     if (fields.includes("revision"))
       check(
-        data.revision === 1 &&
+        Number.isSafeInteger(data.revision) &&
+          data.revision > 0 &&
           typeof data.confirmedTitle === "string" &&
           data.confirmedTitle.trim(),
-        "Review exact first revision title",
+        "Review the exact current revision and title",
       );
   }
   try {

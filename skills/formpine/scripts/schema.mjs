@@ -4,11 +4,19 @@ export const config = {
   issuer: "https://formpine.com",
   path: "/api/agent/v1",
   app: "FormPine",
-  scopes: ["forms:read", "forms:create", "stats:read", "forms:publish"],
+  scopes: [
+    "forms:read",
+    "forms:create",
+    "forms:update",
+    "stats:read",
+    "forms:publish",
+  ],
   id: uuid,
   list: "list_forms",
   inputs: {
     list_page: ["offset"],
+    get_embed_code: ["id"],
+    update_form: [],
     get_form: ["id"],
     publish_form: ["id", "revision", "confirmedTitle"],
     get_form_stats: ["id", "days"],
@@ -27,7 +35,11 @@ const shape = (x, keys) =>
   Object.keys(x).every((k) => keys.includes(k));
 export function validate(d) {
   ensure(
-    shape(d, ["title", "intro", "language", "requestId", "fields"]) &&
+    !d || d.embed === undefined || typeof d.embed === "boolean",
+    "embed must be a boolean",
+  );
+  ensure(
+    shape(d, ["title", "intro", "language", "requestId", "fields", "embed"]) &&
       text(d.title, 80),
     "Expected a title (1–80) and supported form properties",
   );

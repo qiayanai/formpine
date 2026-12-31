@@ -1,8 +1,18 @@
-# FormPine — AI agent skill for forms and surveys
+# FormPine · Turn “Join the beta” into a working signup
 
-Create a hosted form from a conversation, review it before sharing, and ask what changed as responses come in. The official [FormPine](https://formpine.com/skills/?utm_source=github_skills) skill from [Qiayan AI](https://qiayanai.com) includes its own command-line client.
+Your landing page is ready. The button still goes nowhere. Ask your coding assistant to connect it.
+
+> Add a waitlist to this landing page. Collect an email and ask Mac or Windows. Show me the draft before publishing. After I approve, embed it here and check the mobile layout.
+
+**Change your mind without starting over.** “Make platform optional.” Your assistant updates the same draft. You review the exact version. After approval, FormPine hosts the form and returns HTML and JSX with a direct fallback link. Your assistant edits the target page. You decide when the site goes live.
+
+**Come back with a question.** “How many people joined this week, and which platform did they choose?” Get aggregate counts without copying personal answers into the conversation.
+
+[See the complete workflow](skills/formpine/references/embed.md) · [Try the installation prompt](https://formpine.com/skills/?utm_source=github_skills)
 
 [Setup guide](https://formpine.com/skills/?utm_source=github_skills) · [skills.sh](https://skills.sh/qiayanai/formpine/formpine) · [ClawHub](https://clawhub.ai/qiayanai/skills/formpine) · [Download ZIP](https://github.com/qiayanai/formpine/releases/latest/download/formpine.zip) · [Review permissions](https://formpine.com/connections) · [中文](#中文)
+
+[Watch the 27-second demo](https://github.com/qiayanai/formpine/releases/download/v1.3.0/FormPine-Waitlist.mp4) · Chinese captions, staged account, sample data.
 
 ## Install
 
@@ -16,11 +26,11 @@ Or run the following command in your project.
 npx skills add qiayanai/formpine
 ```
 
-Choose your agent, then open a new conversation. Use a local desktop agent such as Codex or Claude Code with Node.js 22+, a browser and macOS Keychain or Linux Secret Service (`secret-tool`). No separate CLI installation, API key or MCP configuration is required.
+Choose your agent, then open a new conversation. Use a local desktop agent such as Codex or Claude Code with Node.js 18+, a browser and macOS Keychain or Linux Secret Service (`secret-tool`). No separate CLI installation, API key or MCP configuration is required.
 
 ## Check a template locally
 
-The skill includes [12 editable examples](skills/formpine/examples) and [design and analytics references](skills/formpine/references). From the installed skill folder, use Node.js 22+ to run these offline checks.
+The skill includes [12 editable examples](skills/formpine/examples) and [design and analytics references](skills/formpine/references). From the installed skill folder, use Node.js 18+ to run these offline checks.
 
 ```sh
 node scripts/formpine.mjs doctor
@@ -28,7 +38,7 @@ node scripts/formpine.mjs examples
 node scripts/formpine.mjs validate --file examples/event-registration.json
 ```
 
-## Try a workshop signup
+## Another example · workshop registration
 
 **Draft**
 > Create a workshop registration form with a required email and a choice of morning or afternoon. Show me the draft before publishing.
@@ -53,4 +63,9 @@ Run `node --test` locally. To rebuild the download, run `python3 tools/package.p
 
 ## 中文
 
-安装后在新对话里说「帮我做一个活动报名表，收集邮箱和上下午场次，先给我看草稿」。第一次使用时，在浏览器登录 FormPine 并选择权限。确认后可以发布链接，收到答卷后直接问「最近七天哪个场次更受欢迎？」。助手只读取汇总统计。可随时在[授权管理](https://formpine.com/connections)中撤销权限。
+先试试「把首页的加入候补名单按钮接上真实表单，收邮箱和平台偏好。发布前让我确认，确认后把表单嵌回当前页面」。也可以说「帮我做一个活动报名表，收集邮箱和上下午场次，先给我看草稿」。第一次使用时，在浏览器登录 FormPine 并选择权限。确认后可以发布链接，收到答卷后直接问「最近七天哪个场次更受欢迎？」。助手只读取汇总统计。可随时在[授权管理](https://formpine.com/connections)中撤销权限。
+
+
+## What runs locally
+
+The [client source](skills/formpine/scripts/) uses Node built-ins without third-party runtime packages. Inspect the files before use. Browser OAuth uses PKCE and revocable scopes. Editing and publishing are optional grants. There is no delete command. Compare the ZIP SHA-256 against the [manifest](https://formpine.com/skills/manifest.json). A check against the same origin verifies bytes, not an independent signature.
