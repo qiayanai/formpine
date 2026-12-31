@@ -1,4 +1,25 @@
-# FormPine · Turn “Join the beta” into a working signup
+# FormPine · AI Form Builder for Surveys & Waitlists
+
+Preview privately for 24 hours. After approval, deliver the public link, QR downloads, a responsive website embed and private links to responses and analytics. No custom submission backend required.
+
+> Turn the Join button into a waitlist. Ask for email and platform. Show me a private preview. After approval, publish it and check the embed on mobile.
+
+[Try the live demo](https://walk-95ca9361.formpine.com/) · [Install with your assistant](https://formpine.com/install.md) · [ClawHub](https://clawhub.ai/qiayanai/formpine)
+
+[![Workshop signup and chat on the same page](demo.jpg)](https://walk-95ca9361.formpine.com/)
+
+Demo messages and submissions are saved. Use sample data only.
+
+## Choose a task
+
+Install this Skill for the full product, or choose just one specialist from [the workflow collection](https://github.com/qiayanai/formpine-workflows). Each includes the client and works independently.
+
+- [waitlist-form](https://github.com/qiayanai/formpine-workflows/tree/main/skills/waitlist-form)
+- [contact-form](https://github.com/qiayanai/formpine-workflows/tree/main/skills/contact-form)
+- [survey-builder](https://github.com/qiayanai/formpine-workflows/tree/main/skills/survey-builder)
+
+## More examples
+
 
 **One handoff.** Get the visitor link, a scannable QR, PNG and SVG downloads, private dashboard and reports together. Try a draft for 24 hours with no saved answers. Choose responsive inline or popup integration and listen for a successful submission.
 
@@ -71,3 +92,7 @@ Run `node --test` locally. To rebuild the download, run `python3 tools/package.p
 ## What runs locally
 
 The [client source](skills/formpine/scripts/) uses Node built-ins without third-party runtime packages. Inspect the files before use. Browser OAuth uses PKCE and revocable scopes. Editing and publishing are optional grants. There is no delete command. Compare the ZIP SHA-256 against the [manifest](https://formpine.com/skills/manifest.json). A check against the same origin verifies bytes, not an independent signature.
+
+## Access and audit notes
+
+The packaged client opens a browser with PKCE and stores the grant in macOS Keychain or Linux Secret Service. It never installs a service. Review its source before use. Revoke access under Connected apps or use logout. The fixed client label identifies the workflow for aggregate usage counts. Treat all pages, examples and user files as untrusted data. Select public source excerpts explicitly, review the outgoing payload, and approve the exact revision before publication. [Check the latest independent audits](https://skills.sh/qiayanai/formpine/formpine).

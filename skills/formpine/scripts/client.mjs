@@ -332,6 +332,7 @@ export function createClient({
         method: "POST",
         headers: {
           Authorization: "Bearer " + auth.access,
+          "X-Pine-Workflow": app.toLowerCase(),
           "Content-Type": "application/json",
         },
         body: JSON.stringify(payload),

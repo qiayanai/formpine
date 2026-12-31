@@ -18,3 +18,5 @@ If the account changes during an upgrade, the pending operation stops. If the ac
 The browser uses a saved language choice, then a requested locale or browser language, with English fallback. Users can switch on the consent page. Set PINE_UI_LOCALE to the requested language only when needed. Supported languages are en, zh, es, pt-BR, ja, de and fr.
 
 Existing live forms and webhook delivery require forms:revise and forms:integrate respectively. Neither is included in full. Request only for the specific approved operation. Browser permission does not confirm a change or authorize unrelated destinations.
+
+The client labels API calls with a fixed workflow name for aggregate product usage metrics. This label contains no user text and grants no permissions. Review the requested permissions in the browser. Declining ends the connection attempt. Use Connected apps to revoke a grant.
