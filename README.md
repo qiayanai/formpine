@@ -1,0 +1,40 @@
+# FormPine — AI agent skill for forms and surveys
+
+Create a hosted form from a conversation, review it before sharing, and ask what changed as responses come in. The official [FormPine](https://formpine.com/skills/?utm_source=github_skills) skill from [Qiayan AI](https://qiayanai.com) includes its own command-line client.
+
+[Setup guide](https://formpine.com/skills/?utm_source=github_skills) · [Download ZIP](https://github.com/qiayanai/formpine/releases/latest/download/formpine.zip) · [Review permissions](https://formpine.com/connections) · [中文](#中文)
+
+## Install
+
+```sh
+npx skills add qiayanai/formpine
+```
+
+Choose your agent, then open a new conversation. Use a local desktop agent such as Codex or Claude Code with Node.js 22+, a browser and macOS Keychain or Linux Secret Service (`secret-tool`). No separate CLI installation, API key or MCP configuration is required.
+
+## Try a workshop signup
+
+**Draft**
+> Create a workshop registration form with a required email and a choice of morning or afternoon. Show me the draft before publishing.
+
+Your browser opens on first use. Sign in with Google and review the requested permissions. Creating a draft sends the questions to FormPine and uses a form slot on your plan.
+
+**Share**
+> Publish the draft I just reviewed and give me the link.
+
+Publishing requires the optional publish permission and your confirmation. Anyone with the link can fill in the form. If you edit a draft on the web, publish it from the workspace.
+
+**Analyze**
+> How many submissions did we receive in the last seven days? Which session was more popular?
+
+The skill reads aggregate counts and conversion metrics. Individual answers stay out of the conversation. You can also create surveys, product waitlists, quote requests and customer feedback forms.
+
+## Access and verification
+
+OAuth credentials are stored in the system credential store. [Revoke access](https://formpine.com/connections) at any time. Review the [skill instructions](skills/formpine/SKILL.md) and [bundled client](skills/formpine/scripts/client.mjs) before use.
+
+Run `node --test` locally. Check the ZIP against SHA256SUMS in the [release](https://github.com/qiayanai/formpine/releases/latest). The hosted service runs separately.
+
+## 中文
+
+安装后在新对话里说「帮我做一个活动报名表，收集邮箱和上下午场次，先给我看草稿」。第一次使用时，在浏览器登录 FormPine 并选择权限。确认后可以发布链接，收到答卷后直接问「最近七天哪个场次更受欢迎？」。助手只读取汇总统计。可随时在[授权管理](https://formpine.com/connections)中撤销权限。

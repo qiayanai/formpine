@@ -1,0 +1,4 @@
+interface:
+  display_name: "FormPine"
+  short_description: "Create online forms and analyze survey results with FormPine"
+  default_prompt: "Use $formpine to draft a workshop registration form and let me review it before publishing."
