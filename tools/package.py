@@ -8,7 +8,32 @@ import zipfile
 os.chdir(Path(__file__).resolve().parents[1])
 subprocess.run(["node", "--test"], check=True)
 folder = Path("skills/formpine")
-files = ["SKILL.md", "agents/openai.yaml", "scripts/client.mjs", "scripts/formpine.mjs"]
+files = [
+    "SKILL.md",
+    "agents/openai.yaml",
+    "examples/bug-report.json",
+    "examples/contact-form.json",
+    "examples/course-evaluation.json",
+    "examples/customer-satisfaction.json",
+    "examples/event-registration.json",
+    "examples/feature-voting.json",
+    "examples/job-application.json",
+    "examples/lead-generation.json",
+    "examples/product-feedback.json",
+    "examples/quote-request.json",
+    "examples/user-research.json",
+    "examples/waitlist.json",
+    "references/analytics.md",
+    "references/authentication.md",
+    "references/commands.md",
+    "references/field-types.md",
+    "references/form-design.md",
+    "references/publishing.md",
+    "references/troubleshooting.md",
+    "scripts/client.mjs",
+    "scripts/formpine.mjs",
+    "scripts/schema.mjs"
+]
 for path in [folder, *folder.rglob("*")]:
     if path.is_symlink() or (path.is_file() and path.relative_to(folder).as_posix() not in files):
         raise ValueError(f"Unexpected skill file: {path}")

@@ -6,11 +6,27 @@ Create a hosted form from a conversation, review it before sharing, and ask what
 
 ## Install
 
+Paste this into a desktop assistant for a direct ZIP install without npx.
+
+> Install FormPine following https://formpine.com/install.md
+
+Or run the following command in your project.
+
 ```sh
 npx skills add qiayanai/formpine
 ```
 
 Choose your agent, then open a new conversation. Use a local desktop agent such as Codex or Claude Code with Node.js 22+, a browser and macOS Keychain or Linux Secret Service (`secret-tool`). No separate CLI installation, API key or MCP configuration is required.
+
+## Check a template locally
+
+The skill includes [12 editable examples](skills/formpine/examples) and [design and analytics references](skills/formpine/references). From the installed skill folder, use Node.js 22+ to run these offline checks.
+
+```sh
+node scripts/formpine.mjs doctor
+node scripts/formpine.mjs examples
+node scripts/formpine.mjs validate --file examples/event-registration.json
+```
 
 ## Try a workshop signup
 
