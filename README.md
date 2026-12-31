@@ -2,7 +2,7 @@
 
 Create a hosted form from a conversation, review it before sharing, and ask what changed as responses come in. The official [FormPine](https://formpine.com/skills/?utm_source=github_skills) skill from [Qiayan AI](https://qiayanai.com) includes its own command-line client.
 
-[Setup guide](https://formpine.com/skills/?utm_source=github_skills) · [Download ZIP](https://github.com/qiayanai/formpine/releases/latest/download/formpine.zip) · [Review permissions](https://formpine.com/connections) · [中文](#中文)
+[Setup guide](https://formpine.com/skills/?utm_source=github_skills) · [skills.sh](https://skills.sh/qiayanai/formpine/formpine) · [ClawHub](https://clawhub.ai/qiayanai/skills/formpine) · [Download ZIP](https://github.com/qiayanai/formpine/releases/latest/download/formpine.zip) · [Review permissions](https://formpine.com/connections) · [中文](#中文)
 
 ## Install
 
@@ -33,7 +33,7 @@ The skill reads aggregate counts and conversion metrics. Individual answers stay
 
 OAuth credentials are stored in the system credential store. [Revoke access](https://formpine.com/connections) at any time. Review the [skill instructions](skills/formpine/SKILL.md) and [bundled client](skills/formpine/scripts/client.mjs) before use.
 
-Run `node --test` locally. Check the ZIP against SHA256SUMS in the [release](https://github.com/qiayanai/formpine/releases/latest). The hosted service runs separately.
+Run `node --test` locally. To rebuild the download, run `python3 tools/package.py`. The ZIP and checksum are written to `dist/`. Check the ZIP against SHA256SUMS in the [release](https://github.com/qiayanai/formpine/releases/latest). The hosted service runs separately.
 
 ## 中文
 
