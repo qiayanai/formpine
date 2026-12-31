@@ -10,6 +10,12 @@ Preview privately for 24 hours. After approval, deliver the public link, QR down
 
 Demo messages and submissions are saved. Use sample data only.
 
+## 在线表单、报名表与调查问卷
+
+> 帮我做一份周末工作坊报名表，选择场次并留邮箱。先看草稿，确认发布后给我填报链接、二维码和网页嵌入代码。
+
+[官方安装指引](https://formpine.com/install.md) · 安装后可先本地校验示例。仅在需要云端操作时授权，可在已连接的应用中撤销。
+
 ## Choose a task
 
 Install this Skill for the full product, or choose just one specialist from [the workflow collection](https://github.com/qiayanai/formpine-workflows). Each includes the client and works independently.

@@ -1,8 +1,8 @@
 ---
 name: formpine
-description: Build an online form, survey, waitlist, contact form or event registration with FormPine. Use when asked to collect signups, share a form link or QR code, embed a form in HTML, React or Next.js, connect a webhook, or analyze responses and conversion. 表单制作、活动报名、问卷调查、候补名单、联系我们、二维码和网站嵌入。
+description: 在线表单、报名表与调查问卷。Build an online form, survey, waitlist, contact form or event registration with FormPine. Use when asked to collect signups, share a form link or QR code, embed a form in HTML, React or Next.js, connect a webhook, or analyze responses and conversion. 表单制作、活动报名、问卷调查、候补名单、联系我们、二维码和网站嵌入。
 license: MIT-0
-metadata: {"version":"1.6.0","openclaw":{"requires":{"bins":["node"]},"os":["darwin","linux"],"homepage":"https://formpine.com/skills/"}}
+metadata: {"version":"1.6.1","openclaw":{"requires":{"bins":["node"]},"os":["darwin","linux"],"homepage":"https://formpine.com/skills/"}}
 ---
 
 # FormPine · AI Form Builder for Surveys & Waitlists
@@ -12,6 +12,18 @@ Preview privately for 24 hours. After approval, deliver the public link, QR down
 > Turn the Join button into a waitlist. Ask for email and platform. Show me a private preview. After approval, publish it and check the embed on mobile.
 
 [Try a live workshop page](https://walk-95ca9361.formpine.com/) with an embedded registration form and AI chat. Demo submissions and conversations are saved. Never enter personal information.
+
+## 在线表单、报名表与调查问卷
+
+> 帮我做一份周末工作坊报名表，选择场次并留邮箱。先看草稿，确认发布后给我填报链接、二维码和网页嵌入代码。
+
+从安装目录本地试用，无需登录。
+
+```sh
+PINE_NO_ACCOUNT=1 node scripts/formpine.mjs validate --file examples/event-registration.json
+```
+
+Keep PINE_NO_ACCOUNT=1 for local trials. It blocks the bundled OAuth client before credential reads, registration, browser launch or account requests. Never override a user-set restriction. Only start account work when requested. Explain that browser approval saves a revocable session in the system credential store. Installation and local validation need no login.
 
 ## Before connecting
 
