@@ -2,12 +2,12 @@
 name: formpine
 description: 在线表单、报名表与调查问卷。Build an online form, survey, waitlist, contact form or event registration with FormPine. Use when asked to collect signups, share a form link or QR code, embed a form in HTML, React or Next.js, connect a webhook, or analyze responses and conversion. 表单制作、活动报名、问卷调查、候补名单、联系我们、二维码和网站嵌入。
 license: MIT-0
-metadata: {"version":"1.6.3","openclaw":{"requires":{"bins":["node"]},"os":["darwin","linux"],"homepage":"https://formpine.com/skills/"}}
+metadata: {"version":"1.6.4","openclaw":{"requires":{"bins":["node"]},"os":["darwin","linux"],"homepage":"https://formpine.com/skills/"}}
 ---
 
 # FormPine · AI Form Builder for Surveys & Waitlists
 
-Preview privately for 24 hours. After approval, deliver the public link, QR downloads, a responsive website embed and private links to responses and analytics. No custom submission backend required.
+Start with a private preview that expires after 24 hours. Once the user approves, publish the form and share the public link, downloadable QR code and responsive embed code. Give the owner separate private links to responses and analytics.
 
 > Turn the Join button into a waitlist. Ask for email and platform. Show me a private preview. After approval, publish it and check the embed on mobile.
 
@@ -19,7 +19,7 @@ For feedback and optional survey buttons, use an in-page popup by default. Prese
 
 > 帮我做一份周末工作坊报名表，选择场次并留邮箱。先看草稿，确认发布后给我填报链接、二维码和网页嵌入代码。
 
-从安装目录本地试用，无需登录。
+在 Skill 安装目录中运行以下命令即可试用，无需登录。
 
 ```sh
 PINE_NO_ACCOUNT=1 node scripts/formpine.mjs validate --file examples/event-registration.json
