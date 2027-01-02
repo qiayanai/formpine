@@ -33,3 +33,19 @@ test("local design, placement, diagnosis and independent consent", (t) => {
   for (const s of ["forms:revise", "forms:integrate"])
     assert.ok(!config.profiles.full.includes(s));
 });
+test("event slots are explicit choices, not start and end times", (t) => {
+  const cwd = process.cwd(), dir = mkdtempSync(join(tmpdir(), "slots-"));
+  t.after(() => { process.chdir(cwd); rmSync(dir, { recursive: true }); });
+  process.chdir(dir);
+  function draft(text) {
+    writeFileSync("event.md", text);
+    const {draft} = propose({file:"event.md",language:"zh"});
+    validate(draft);
+    return draft.fields[0];
+  }
+  assert.deepEqual(draft("摄影工作坊。周六有两场线上活动，可选上午 10 点或下午 3 点，均为北京时间。").options, ["上午 10 点","下午 3 点"]);
+  assert.deepEqual(draft("Workshop: choose 10 am or 3 pm").options, ["10 am","3 pm"]);
+  assert.equal(draft("活动场次 10:00-12:00").type, "email");
+  assert.equal(draft("Workshop: choose 10 am or 3 pm or 6 pm").type, "email");
+  assert.equal(draft("Contact us: choose 10 am or 3 pm").type, "email");
+});

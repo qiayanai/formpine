@@ -1,11 +1,26 @@
 import { readPublic, prose } from "./project-context.mjs";
+// Only prefill explicit alternatives, never infer slots from a time range.
+function sessionOptions(text) {
+  const clock = /(?:上午|下午|晚上)\s*(?:1[0-2]|[1-9])\s*点(?:半|[0-5]?\d分)?|(?:1[0-2]|0?[1-9])(?::[0-5]\d)?\s*(?:am|pm)\b|(?:[01]?\d|2[0-3]):[0-5]\d/gi;
+  const candidates = [];
+  for (const line of text.split(/[。！？!?;；\n]/)) {
+    if (!/(?:两场|场次|可选|choose|sessions?|slots?)/i.test(line)) continue;
+    const times = [...line.matchAll(clock)];
+    if (times.length !== 2) continue;
+    const [a,b] = times;
+    if (!/^\s*(?:或(?:者)?|or)\s*$/i.test(line.slice(a.index+a[0].length,b.index))) continue;
+    if (/\d/.test(line[a.index-1] || "") || /\d/.test(line[b.index+b[0].length] || "")) continue;
+    if (a[0].toLowerCase() !== b[0].toLowerCase()) candidates.push({times: [a[0], b[0]], beijing: line.includes("北京时间")});
+  }
+  return candidates.length === 1 ? candidates[0] : null;
+}
 export function propose({ file, language = "en", title }) {
   const raw = readPublic(file),
     text = /\.(txt|md)$/i.test(file) ? raw : prose(raw);
   const zh = language === "zh";
   const type = /waitlist|候补|内测/i.test(text)
     ? "waitlist"
-    : /event|workshop|活动|报名/i.test(text)
+    : /event|workshop|活动|报名|工作坊/i.test(text)
       ? "event-registration"
       : /feedback|survey|反馈|满意度/i.test(text)
         ? "product-feedback"
@@ -32,6 +47,14 @@ export function propose({ file, language = "en", title }) {
             required: true,
           },
         ];
+  const session = type === "event-registration" && sessionOptions(text);
+  if (session) fields.unshift({
+    type: "single",
+    label: zh ? (session.beijing ? "请选择场次（北京时间）" : "请选择场次")
+      : (session.beijing ? "Choose a session (Beijing time)" : "Choose a session"),
+    options: session.times,
+    required: true,
+  });
   if (type !== "waitlist")
     fields.push({
       type: "textarea",

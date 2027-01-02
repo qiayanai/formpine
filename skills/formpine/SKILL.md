@@ -2,7 +2,7 @@
 name: formpine
 description: 在线表单、报名表与调查问卷。Build an online form, survey, waitlist, contact form or event registration with FormPine. Use when asked to collect signups, share a form link or QR code, embed a form in HTML, React or Next.js, connect a webhook, or analyze responses and conversion. 表单制作、活动报名、问卷调查、候补名单、联系我们、二维码和网站嵌入。
 license: MIT-0
-metadata: {"version":"1.6.2","openclaw":{"requires":{"bins":["node"]},"os":["darwin","linux"],"homepage":"https://formpine.com/skills/"}}
+metadata: {"version":"1.6.3","openclaw":{"requires":{"bins":["node"]},"os":["darwin","linux"],"homepage":"https://formpine.com/skills/"}}
 ---
 
 # FormPine · AI Form Builder for Surveys & Waitlists
@@ -77,6 +77,8 @@ Use `status` to check the connection without starting login. With user consent r
 - Before authoring, consult [form design](references/form-design.md) and [field constraints](references/field-types.md). Choose the nearest bundled example, adapt it to the user's language and purpose, and run validate locally before create_form. Do not submit the example as a real form.
 - For exact inputs, file mode and pagination read [commands](references/commands.md). For login or errors use [authentication](references/authentication.md) and [troubleshooting](references/troubleshooting.md).
 - Before sharing follow [publication](references/publishing.md). For reports use [analytics](references/analytics.md). Never infer an individual response or a channel breakdown from aggregate results.
+
+For event registration, compare the generated session choices and time zone with the source. Ranges and ambiguous schedules require manual review. Validate the edited draft before creating it.
 
 ## Related tool
 
